@@ -28,6 +28,13 @@ public class Main {
         printAllData(filteredList);
     }
 
+    private static int countDeadlinesUsingStream(ArrayList<Task> tasks) {
+        int count = (int) tasks.stream()
+                .filter(task -> task instanceof Deadline)
+                .count();
+        return count;
+    }
+
     private static int countDeadlines(ArrayList<Task> tasksData) {
         int count = 0;
         for (Task t : tasksData) {
@@ -42,6 +49,20 @@ public class Main {
         for (Task t : tasksData) {
             System.out.println(t);
         }
+    }
+
+    public static void printDataUsingStreams(ArrayList<Task> tasks) {
+        System.out.println("Printing data using streams ...");
+        tasks.stream()
+                .forEach(System.out::println);
+
+    }
+
+    public static void printDeadlinesUsingStreams(ArrayList<Task> tasks) {
+        System.out.println("Printing deadlines using streams ...");
+        tasks.stream() // create stream
+                .filter((t) -> t instanceof Deadline) // lambda to filter
+                .forEach(System.out::println); // terminal opperator
     }
 
     public static void printDeadlines(ArrayList<Task> tasksData) {
