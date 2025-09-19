@@ -51,6 +51,14 @@ public class Main {
                 .forEach(System.out::println);
 
     }
+
+    public static void printDeadlinesUsingStreams(ArrayList<Task> tasks) {
+        System.out.println("Printing deadlines using streams ...");
+        tasks.stream() // create stream
+                .filter((t) -> t instanceof Deadline) // lambda to filter
+                .forEach(System.out::println); // terminal opperator
+    }
+
     public static void printDeadlines(ArrayList<Task> tasksData) {
         for (Task t : tasksData) {
             if (t instanceof Deadline) {
